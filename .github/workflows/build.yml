@@ -61,6 +61,9 @@ jobs:
           echo "DSR-FP-BEGIN"
           python3 tools/fnprint.py $BIN/llvm-objdump $BIN/llvm-nm "$LIB"
           echo "DSR-FP-END"
+          echo "DSR-DIS-BEGIN"
+          while read S E; do $BIN/llvm-objdump -d --no-show-raw-insn -C --start-address=0x$S --stop-address=0x$E "$LIB" | grep -v '^$' | grep -v 'Disassembly of\|file format'; done < tools/ranges.txt
+          echo "DSR-DIS-END"
 
       # Source lines of the render path's hot functions by profiler bucket (64 bytes), for reading profiles.
       - name: Hot function lines
